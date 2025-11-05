@@ -1,4 +1,4 @@
-📚 **Plano de Testes de API – Projeto Final M02**
+
 ✅ 1. **Introdução**
 
 Este documento descreve os cenários de testes das principais funcionalidades da API, garantindo que cada endpoint funcione corretamente conforme os requisitos do sistema de troca de livros.
