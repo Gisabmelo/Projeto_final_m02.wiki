@@ -1,0 +1,92 @@
+📚 **Plano de Testes de API – Projeto Final M02**
+✅ 1. **Introdução**
+
+Este documento descreve os cenários de testes das principais funcionalidades da API, garantindo que cada endpoint funcione corretamente conforme os requisitos do sistema de troca de livros.
+
+🧪 2.** Escopo dos Testes**
+**Funcionalidades Testadas:**
+
+| **Funcionalidade**       | **Descrição**                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------- |
+| **Registrar leitor**     | Criação de usuário com nome e senha                                             |
+| **Login e autenticação** | Autenticação do usuário e geração de token JWT                                  |
+| **Registrar livros**     | Cadastro de livros informando título, autor e quantidade                        |
+| **Buscar livros**        | Consulta dos livros cadastrados com quantidade disponível (requer autenticação) |
+| **Solicitar troca**      | Redução da quantidade de um livro em 1 (requer autenticação)                    |
+
+🔐 3. Requisitos de Autenticação
+
+| Recurso        | Requer Token JWT? |
+| -------------- | ----------------- |
+| POST /leitores | ❌ Não             |
+| POST /login    | ❌ Não             |
+| POST /livros   | ✅ Sim             |
+| GET /livros    | ✅ Sim             |
+| POST /troca    | ✅ Sim             |
+
+📤 4. Casos de Teste por Endpoint:
+
+📌 4.1 *Registrar Leitor – POST /leitores*
+
+| Cenário             | Entrada                                  | Resultado Esperado                       |
+| ------------------- | ---------------------------------------- | ---------------------------------------- |
+| ✅ Sucesso           | `{ "nome": "Maria", "senha": "123456" }` | 201 Created, usuário cadastrado          |
+| ❌ Usuário já existe | Nome já cadastrado                       | 400 ou 409, mensagem “Usuário já existe” |
+| ❌ Dados vazios      | `{ "nome": "", "senha": "" }`            | 400 Bad Request                          |
+
+📌* 4.2 Login *– POST /login
+
+| Cenário                  | Entrada                    | Resultado Esperado |
+| ------------------------ | -------------------------- | ------------------ |
+| ✅ Sucesso                | Nome e senha válidos       | 200 OK + token JWT |
+| ❌ Senha incorreta        | Nome correto, senha errada | 401 Unauthorized   |
+| ❌ Usuário não cadastrado | Nome inexistente           | 404 Not Found      |
+
+📌 4.3* Registrar Livro* – POST /livros (requer token)
+
+| Cenário               | Entrada                                                                     | Resultado Esperado |
+| --------------------- | --------------------------------------------------------------------------- | ------------------ |
+| ✅ Sucesso             | `{ "titulo": "Dom Casmurro", "autor": "Machado", "quantidade": 5 }` + token | 201 Created        |
+| ❌ Sem token           | Nenhum token enviado                                                        | 401 Unauthorized   |
+| ❌ Dados faltando      | Sem título ou autor                                                         | 400 Bad Request    |
+| ❌ Quantidade negativa | `quantidade: -1`                                                            | 400 Bad Request    |
+
+4.4 Buscar Livros – GET /livros (requer token)
+
+| Cenário          | Entrada                     | Resultado Esperado       |
+| ---------------- | --------------------------- | ------------------------ |
+| ✅ Sucesso        | Token válido                | 200 OK + lista de livros |
+| ❌ Sem token      | Sem autenticação            | 401 Unauthorized         |
+| ❌ Token inválido | Token expirado ou incorreto | 403 Forbidden            |
+
+📌 4.5 *Solicitar Troca *– POST /troca/:idLivro (requer token)
+
+| Cenário                | Entrada                          | Resultado Esperado               |
+| ---------------------- | -------------------------------- | -------------------------------- |
+| ✅ Sucesso              | Token + livro com quantidade > 0 | 200 OK, quantidade reduzida em 1 |
+| ❌ Sem token            | Nenhum token enviado             | 401 Unauthorized                 |
+| ❌ Livro não encontrado | ID inexistente                   | 404 Not Found                    |
+| ❌ Sem estoque          | Livro com quantidade = 0         | 400 ou 422 Unprocessable Entity  |
+
+
+📊 5. Critérios de Aceite
+
+✅ Todos os endpoints retornam status code correto
+
+✅ O token JWT é válido e necessário nas rotas protegidas
+
+✅ Os dados são salvos corretamente no banco
+
+✅ Quantidade de livros é reduzida corretamente nas trocas
+
+🛠️ 6. Ferramentas Sugeridas
+
+| Ferramenta         | Uso                   |
+| ------------------ | --------------------- |
+| Postman / Insomnia | Testes manuais da API |
+| k6 ou JMeter       | Testes de performance |
+| Jest / Supertest   | Testes automatizados  |
+
+
+
+
