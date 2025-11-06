@@ -84,23 +84,27 @@ Critérios de Aceitação:
 
 * Retorna 404.
 
-📂 Fluxo resumido do usuário
+📂 Fluxo resumido do usuário:
 
-✅ Registrar-se como leitor
+1. ✅ Registrar-se como leitor
 
-🔑 Fazer login e obter token JWT
+2. 🔑 Fazer login e obter token JWT
 
-📘 Cadastrar seus próprios livros (opcional)
+3. 📘 Cadastrar seus próprios livros (opcional)
 
-👀 Visualizar livros de outros leitores disponíveis para troca
+4. 👀 Visualizar livros de outros leitores disponíveis para troca
 
-🔁 Solicitar troca de um livro (quantidade decrementa automaticamente)
+5. 🔁 Solicitar troca de um livro (quantidade decrementa automaticamente)
 
 
 ✅ Critérios Gerais de Aceite (DoR/DoD)
 
 ✔ API deve retornar respostas em formato JSON.
+
 ✔ Todas as rotas protegidas exigem token via Authorization: Bearer <token>.
+
 ✔ Senhas devem ser criptografadas.
+
 ✔ Livro com quantidade 0 não pode ser trocado.
+
 ✔ Logs de erro devem ser registrados no backend.
