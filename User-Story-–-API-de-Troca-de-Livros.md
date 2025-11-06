@@ -1,15 +1,15 @@
-🎯  Visão Geral
+🎯  **Visão Geral**
 
 Como leitor cadastrado, quero registrar, buscar e trocar livros com outros leitores, de forma que a quantidade disponível do livro seja reduzida a cada troca, para que o sistema reflita a disponibilidade real dos livros.
 
-✅ Principais Funcionalidades
-1. 📌 Cadastro de Leitor
+✅ **Principais Funcionalidades**
+1. 📌 **Cadastro de Leitor**
 
 Como usuário,
 Quero me cadastrar informando nome, senha e (opcionalmente) um livro com quantidade,
 Para ter acesso ao sistema e realizar trocas de livros.
 
-Critérios de Aceitação:
+**Critérios de Aceitação:**
 
 Deve ser possível registrar: nome, senha, livro (opcional) e quantidade.
 
@@ -17,13 +17,13 @@ Não deve permitir cadastros com nomes duplicados.
 
 A senha deve ser armazenada de forma segura (ex: hash).
 
-2. 🔐 Login de Leitor
+2. 🔐 **Login de Leitor**
 
 Como leitor cadastrado,
 Quero fazer login usando meu nome e senha,
 Para receber um token de autenticação (JWT) e poder usar as demais funcionalidades.
 
-Critérios de Aceitação:
+**Critérios de Aceitação:**
 
 * Login deve ser realizado com nome e senha.
 
@@ -31,13 +31,13 @@ Critérios de Aceitação:
 
 * Se inválido, retorna status HTTP 401.
 
-3. 📕 Cadastro de Livros
+3. 📕 **Cadastro de Livros:**
 
 Como leitor autenticado,
 Quero cadastrar um livro informando título, autor e quantidade,
 Para disponibilizá-lo para troca com outros leitores.
 
-Critérios de Aceitação:
+**Critérios de Aceitação:**
 
 * Apenas usuários autenticados podem cadastrar.
 
@@ -45,7 +45,7 @@ Critérios de Aceitação:
 
 * O livro criado deve ser associado ao leitor dono.
 
-4. 🔍 Busca/Listagem de Livros
+4. 🔍 **Busca/Listagem de Livros:**
 
 Como leitor,
 Quero visualizar todos os livros disponíveis no sistema,
@@ -57,7 +57,7 @@ Critérios de Aceitação:
 
 * Pode permitir busca por título, autor ou leitor.
 
-5. 🔄 Troca de Livros
+5. 🔄 **Troca de Livros:**
 
 Como leitor autenticado,
 Quero solicitar a troca de um livro usando seu id,
@@ -66,7 +66,7 @@ Para que a quantidade seja reduzida e o sistema registre que fiz a troca.
 Endpoint sugerido:
 POST /books/{id}/exchange
 
-Critérios de Aceitação:
+**Critérios de Aceitação:**
 
 * O usuário deve estar autenticado.
 
@@ -84,7 +84,7 @@ Critérios de Aceitação:
 
 * Retorna 404.
 
-📂 Fluxo resumido do usuário:
+📂 **Fluxo resumido do usuário:**
 
 1. ✅ Registrar-se como leitor
 
@@ -97,7 +97,7 @@ Critérios de Aceitação:
 5. 🔁 Solicitar troca de um livro (quantidade decrementa automaticamente)
 
 
-✅ Critérios Gerais de Aceite (DoR/DoD)
+✅ **Critérios Gerais de Aceite (DoR/DoD):**
 
 ✔ API deve retornar respostas em formato JSON.
 
